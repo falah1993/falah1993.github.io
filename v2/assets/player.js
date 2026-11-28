@@ -1012,17 +1012,27 @@
   function viewerLink(data) {
     var v = data.viewer;
     if (!v || !v.ticket || !isHttpUrl(v.issue)) return Promise.resolve(data);
-    return getJson(addQuery(v.issue, "t", v.ticket), {}, 8000).then(function (body) {
-      if (body && isHttpUrl(body.url)) {
-        data.stableUrl = data.url;
-        data.url = body.url;
-        log("viewer link issued, ttl", body.ttl);
-      }
-      return data;
-    })["catch"](function (error) {
-      log("viewer link failed", error && (error.status || error.code));
-      return data;
-    });
+    /* 2026-11-28: أكثر من دومين بث. لو الأول ما رد (محظور/واقف) نجرب اللي بعده، والرابط يرجع على نفس الدومين اللي رد */
+    var list = [v.issue].concat(Object.prototype.toString.call(v.alt) === "[object Array]" ? v.alt : []).filter(isHttpUrl);
+    var i = 0;
+    function attempt() {
+      var issue = list[i];
+      return getJson(addQuery(issue, "t", v.ticket), {}, i + 1 < list.length ? 6000 : 8000).then(function (body) {
+        if (body && isHttpUrl(body.url)) {
+          data.stableUrl = data.url;
+          data.url = body.url;
+          log("viewer link issued, ttl", body.ttl, "via", issue);
+          return data;
+        }
+        throw makeError("viewer_bad", "", { status: 0 });
+      })["catch"](function (error) {
+        log("viewer link failed", issue, error && (error.status || error.code));
+        /* 403 = الخادم رد ورفض (تذكرة منتهية...): دومين ثاني ما راح يفرق */
+        if (++i < list.length && !(error && error.status === 403)) return attempt();
+        return data;
+      });
+    }
+    return attempt();
   }
   /* خادم البث يرد بالمحتوى البديل إذا استُخدم الرابط الخاص من شبكة غير شبكته (تغيّرت شبكة المشاهد).
      عندها نطلب رابطًا جديدًا ونكمل. مرة كل 15 ثانية على الأكثر. */

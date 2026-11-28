@@ -1,6 +1,9 @@
 {
  "hosts": [
   "https://v.mjvip.workers.dev",
+  "https://mv-edge.mjvip.workers.dev",
+  "https://mv-node.mjvip.workers.dev",
+  "https://mv-core.mjvip.workers.dev",
   "https://majed-vip.mjvip.workers.dev",
   "https://majed-vip.site"
  ]

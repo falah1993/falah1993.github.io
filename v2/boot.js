@@ -44,9 +44,9 @@
     var st = D.createElement('style'); st.textContent = ':root{' + j.css + '}'; D.head.appendChild(st);
     W.PLAYER_SETTINGS = j.settings;
     if (j.brandName) D.title = j.brandName;
-    load('config.js?v=20261126.1.gh1', function () {
+    load('config.js?v=20261126.1.gh2', function () {
       if (W.PLAYER_CONFIG) { W.PLAYER_CONFIG.streamEndpoint = api + '/v2/api/stream.php'; W.PLAYER_CONFIG.tokenEndpoint = api + '/v2/api/token.php'; }
-      load('assets/player.js?v=20261126.1.gh1');
+      load('assets/player.js?v=20261126.1.gh2');
     });
   };
   x.ontimeout = function () { show('تعذر تشغيل البث', 'انتهت مهلة الاتصال، حاول مرة ثانية.'); };
