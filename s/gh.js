@@ -1,0 +1,1 @@
+window.MV_GH={hosts:["https://v.mjvip.workers.dev","https://majed-vip.mjvip.workers.dev","https://majed-vip.site"]};

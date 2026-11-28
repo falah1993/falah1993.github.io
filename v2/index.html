@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="majed-player-authorization" content="">
+  <meta name="majed-player-engine" content="auto">
+  <meta name="majed-player-format" content="">
+  <meta name="majed-player-channel" content="">
+  <meta name="majed-player-channel-name" content="">
+  <meta name="majed-player-blocked" content="">
+  <title>ماجد سبورت</title>
+  <style>:root{}</style>
+  <link rel="stylesheet" href="assets/player.css?v=20261126.1.gh1">
+  <script>window.PLAYER_SETTINGS = null;</script>
+</head>
+<body>
+  <div class="mp is-ui is-loading no-seek mp-controls-classic" id="player" dir="ltr" tabindex="-1" aria-label="ماجد سبورت">
+    <video id="video" autoplay muted playsinline webkit-playsinline x-webkit-airplay="allow" preload="auto"
+      controlslist="nodownload noplaybackrate" crossorigin="anonymous"></video>
+
+    <!-- شاشة ما قبل التشغيل -->
+    <div class="mp-poster" id="poster" aria-hidden="true">
+      
+    </div>
+
+    <div class="mp-watermark is-hidden" id="watermark" aria-hidden="true">
+      <span class="mp-watermark-mark" id="watermarkMark">MS</span>
+      <span><strong id="watermarkTitle">MAJED SPORT</strong><small id="watermarkSub"></small></span>
+    </div>
+
+    <div class="mp-scrim mp-scrim-top" aria-hidden="true"></div>
+    <div class="mp-scrim mp-scrim-bottom" aria-hidden="true"></div>
+
+    <header class="mp-top" dir="rtl">
+      <div class="mp-title">
+        <span class="mp-avatar" id="brandMark">MS</span>
+        <span class="mp-title-text"><strong id="channelTitle">ماجد سبورت</strong><small id="channelSubtitle"></small></span>
+      </div>
+      <div class="mp-chips">
+        <span class="mp-chip mp-chip-offline is-hidden" id="offlineChip"><i class="mp-ico" data-icon="wifiOff"></i><b>غير متصل</b></span>
+      </div>
+    </header>
+
+    <div class="mp-spinner" id="spinner" role="status" aria-live="polite">
+      <svg class="mp-progress-circle" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"></circle></svg>
+      <span class="mp-spinner-text" id="spinnerText"><strong>جاري تشغيل البث</strong><small></small></span>
+    </div>
+
+    <button class="mp-fab is-hidden" id="bigPlay" type="button" aria-label="تشغيل"><i class="mp-ico" data-icon="play"></i></button>
+
+    <button class="mp-unmute is-hidden" id="unmuteButton" type="button" dir="rtl"><i class="mp-ico" data-icon="volumeOff"></i><span>تشغيل الصوت</span></button>
+
+    <div class="mp-banner is-hidden" id="reconnectBanner" dir="rtl" role="status" aria-live="polite">
+      <svg class="mp-progress-circle mp-mini" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"></circle></svg>
+      <span id="reconnectText">جاري إعادة الاتصال بالبث…</span>
+    </div>
+
+    <div class="mp-seek-ripple mp-seek-back" id="rippleBack" aria-hidden="true"><span><i class="mp-ico" data-icon="replay"></i><b>10 ثوانٍ</b></span></div>
+    <div class="mp-seek-ripple mp-seek-fwd" id="rippleFwd" aria-hidden="true"><span><i class="mp-ico" data-icon="forward"></i><b>10 ثوانٍ</b></span></div>
+
+    <!-- يظهر أثناء العرض على Apple TV / شاشة AirPlay -->
+    <div class="mp-airplay-screen is-hidden" id="airplayScreen" dir="rtl" aria-live="polite">
+      <span class="mp-airplay-icon"><i class="mp-ico" data-icon="airplay"></i></span>
+      <strong>يتم العرض على الشاشة</strong>
+      <small>الصوت والصورة يُرسلان الآن عبر AirPlay. يمكنك التحكم من هنا.</small>
+    </div>
+
+    <section class="mp-dialog is-hidden" id="errorDialog" dir="rtl" role="alertdialog" aria-labelledby="errorTitle" aria-describedby="errorMessage">
+      <div class="mp-dialog-card">
+        <i class="mp-ico mp-dialog-icon" id="errorIcon" data-icon="error"></i>
+        <h2 id="errorTitle">تعذر تشغيل البث</h2>
+        <p id="errorMessage">تحقق من الاتصال وحاول مجددًا.</p>
+        <small class="mp-dialog-meta" id="errorMeta"></small>
+        <div class="mp-dialog-actions">
+          <button class="mp-btn mp-btn-text" id="errorDetailsButton" type="button">التفاصيل</button>
+          <button class="mp-btn mp-btn-filled" id="retryButton" type="button"><i class="mp-ico" data-icon="refresh"></i><span>إعادة المحاولة</span></button>
+        </div>
+        <code class="mp-dialog-code is-hidden" id="errorCode" dir="ltr"></code>
+      </div>
+    </section>
+
+    <!-- واجهة المواقع غير المسموح لها -->
+    <section class="mp-blocked is-hidden" id="blockedScreen" dir="rtl" role="alert">
+      <div class="mp-poster-aurora"></div>
+      <div class="mp-blocked-card">
+        <span class="mp-blocked-badge"><i class="mp-ico" data-icon="lock"></i></span>
+        <span class="mp-blocked-brand"><b>MS</b>ماجد سبورت</span>
+        <h2 id="blockedTitle"></h2>
+        <p id="blockedMessage"></p>
+        <a class="mp-btn mp-btn-filled is-hidden" id="blockedLink" href="#" target="_blank" rel="noopener noreferrer"><span>شاهد على الموقع الرسمي</span><i class="mp-ico" data-icon="openNew"></i></a>
+      </div>
+    </section>
+
+    <div class="mp-controls" id="controls">
+      <div class="mp-controls-inner">
+        <div class="mp-progress" id="progressWrap">
+          <div class="mp-progress-track"><span class="mp-progress-buffer" id="progressBuffer"></span><span class="mp-progress-played" id="progressPlayed"></span><span class="mp-progress-thumb" id="progressThumb"></span></div>
+          <input id="seekBar" type="range" min="0" max="1000" step="1" value="0" aria-label="موضع التشغيل">
+          <span class="mp-progress-tip" id="progressTip">00:00</span>
+        </div>
+
+        <div class="mp-bar">
+          <div class="mp-group mp-group-start">
+            <button class="mp-ib mp-ib-play" id="playButton" type="button" aria-label="تشغيل" title="تشغيل / إيقاف (K)"><i class="mp-ico" data-icon="play"></i></button>
+            <button class="mp-ib mp-hide-sm is-hidden" id="backButton" type="button" aria-label="رجوع 10 ثوانٍ" title="رجوع 10 ثوانٍ (J)"><i class="mp-ico" data-icon="replay10"></i></button>
+            <button class="mp-ib mp-hide-sm is-hidden" id="forwardButton" type="button" aria-label="تقديم 10 ثوانٍ" title="تقديم 10 ثوانٍ (L)"><i class="mp-ico" data-icon="forward10"></i></button>
+            <div class="mp-volume" id="volumeWrap">
+              <button class="mp-ib" id="muteButton" type="button" aria-label="كتم الصوت" title="الصوت (M)"><i class="mp-ico" data-icon="volumeUp"></i></button>
+              <span class="mp-volume-slider"><span class="mp-volume-track"><span class="mp-volume-level" id="volumeLevel"></span></span><input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="مستوى الصوت"></span>
+            </div>
+            <button class="mp-live is-hidden" id="liveButton" type="button" title="البث المباشر"><i></i><span>مباشر</span></button>
+            <span class="mp-time is-hidden" id="timeLabel">00:00</span>
+          </div>
+          <div class="mp-group mp-group-end">
+            <button class="mp-ib is-hidden" id="captionsButton" type="button" aria-label="الترجمة" title="الترجمة (C)"><i class="mp-ico" data-icon="cc"></i></button>
+            <button class="mp-ib is-hidden" id="airplayButton" type="button" aria-label="العرض على الشاشة (AirPlay)" title="AirPlay"><i class="mp-ico" data-icon="airplay"></i></button>
+            <button class="mp-ib is-hidden" id="castButton" type="button" aria-label="إرسال للشاشة" title="إرسال للشاشة"><i class="mp-ico" data-icon="cast"></i></button>
+            <button class="mp-ib mp-hide-sm is-hidden" id="pipButton" type="button" aria-label="صورة داخل صورة" title="صورة داخل صورة"><i class="mp-ico" data-icon="pip"></i></button>
+            <button class="mp-ib mp-settings" id="settingsButton" type="button" aria-label="الإعدادات" title="الإعدادات"><i class="mp-ico" data-icon="settings"></i><b class="mp-badge is-hidden" id="qualityBadge">HD</b></button>
+            <button class="mp-ib" id="fullscreenButton" type="button" aria-label="ملء الشاشة" title="ملء الشاشة (F)"><i class="mp-ico" data-icon="fullscreen"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="mp-sheet is-hidden" id="sheet" dir="rtl" role="dialog" aria-modal="false" aria-labelledby="sheetTitle">
+      <div class="mp-sheet-handle" aria-hidden="true"></div>
+      <header class="mp-sheet-head">
+        <button class="mp-ib mp-sheet-back is-hidden" id="sheetBack" type="button" aria-label="رجوع"><i class="mp-ico" data-icon="arrowBack"></i></button>
+        <strong id="sheetTitle">الإعدادات</strong>
+        <button class="mp-ib" id="sheetClose" type="button" aria-label="إغلاق"><i class="mp-ico" data-icon="close"></i></button>
+      </header>
+      <div class="mp-sheet-body" id="sheetBody" role="menu"></div>
+    </section>
+
+    <div class="mp-snackbar" id="snackbar" dir="rtl" role="status" aria-live="polite"></div>
+    <div class="mp-start-notice" id="startNotice" dir="rtl" role="status"></div>
+  </div>
+
+  <noscript><div class="mp-noscript">فعّل JavaScript لتشغيل البث.</div></noscript>
+
+  <script src="boot.js?v=20261126.1.gh1"></script>
+</body>
+</html>
