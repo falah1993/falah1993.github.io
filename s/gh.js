@@ -1,1 +1,1 @@
-window.MV_GH={hosts:["https://v.mjvip.workers.dev","https://mv-edge.mjvip.workers.dev","https://mv-node.mjvip.workers.dev","https://mv-core.mjvip.workers.dev","https://majed-vip.mjvip.workers.dev","https://majed-vip.site"]};
+window.MV_GH={hosts:["https://mv.thmanyah-bitch.site","https://v.mjvip.workers.dev","https://mv-edge.mjvip.workers.dev","https://mv-node.mjvip.workers.dev","https://mv-core.mjvip.workers.dev","https://majed-vip.mjvip.workers.dev","https://majed-vip.site"]};
