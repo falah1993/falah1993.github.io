@@ -1,1 +1,1 @@
-window.MV_GH={hosts:["https://mv.majed-yalla-vps-1.site","https://mv.yalla-vps-majed-2.site","https://mv.joaantv-majedspor-4.site","https://majed-vip.site"]};
+window.MV_GH={hosts:["https://mv.alhashmi-ma454-6.site","https://mv.thmanyah-koooooras-7.site","https://mv.alhashmi-majed-kkkk-5.site","https://mv.majed-yalla-vps-1.site","https://mv.yalla-vps-majed-2.site","https://mv.joaantv-majedspor-4.site","https://majed-vip.site"]};
